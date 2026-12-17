@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKYBOUND - 3D Flight Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        }
+    }
+    </script>
+</head>
+<body>
+    <div id="game"></div>
+
+    <div id="menu" class="screen">
+        <div class="menu-content">
+            <div class="logo">SKY<span>BOUND</span></div>
+            <p class="subtitle">ADVANCED FLIGHT SIMULATION</p>
+            <h2>SELECT YOUR AIRCRAFT</h2>
+
+            <div class="aircraft-list">
+                <button class="aircraft selected" data-plane="falcon">
+                    <span>01</span><strong>F-90 FALCON</strong>
+                    <small>AGILE FIGHTER</small>
+                </button>
+                <button class="aircraft" data-plane="viper">
+                    <span>02</span><strong>X-72 VIPER</strong>
+                    <small>HIGH-SPEED INTERCEPTOR</small>
+                </button>
+                <button class="aircraft" data-plane="bomber">
+                    <span>03</span><strong>B-40 TITAN</strong>
+                    <small>HEAVY BOMBER</small>
+                </button>
+            </div>
+
+            <div class="plane-description" id="planeDescription">
+                Lightweight aircraft with excellent maneuverability.
+            </div>
+
+            <button id="startButton" class="start-button">ENTER FLIGHT</button>
+            <p class="menu-footer">FLIGHT SIMULATION // VERSION 1.0</p>
+        </div>
+    </div>
+
+    <div id="hud" class="hidden">
+        <div class="hud-top">
+            <div class="hud-box"><small>AIRSPEED</small><strong id="speed">0</strong><span>KM/H</span></div>
+            <div class="hud-box"><small>ALTITUDE</small><strong id="altitude">0</strong><span>METERS</span></div>
+            <div class="hud-box"><small>HEADING</small><strong id="heading">000</strong><span>DEGREES</span></div>
+        </div>
+
+        <div class="crosshair"><div></div></div>
+
+        <div class="hud-bottom">
+            <div class="hud-panel">
+                <small>THROTTLE</small>
+                <div class="meter"><div id="throttleBar"></div></div>
+                <strong id="throttleText">35%</strong>
+            </div>
+            <div class="hud-panel"><small>FLIGHT STATUS</small><strong id="status">READY</strong></div>
+            <div class="hud-panel"><small>LANDING GEAR</small><strong id="gearStatus">DOWN</strong></div>
+        </div>
+
+        <div class="mission">
+            <small>FLIGHT OBJECTIVE</small>
+            <strong id="missionText">Reach the navigation checkpoint</strong>
+            <span id="checkpointText">CHECKPOINT 1 / 5</span>
+        </div>
+
+        <button id="pauseButton">Ⅱ</button>
+        <button id="cameraButton">CAMERA: EXTERNAL</button>
+        <button id="fullscreenButton">FULLSCREEN</button>
+
+        <div id="controlsHint">
+            W/S PITCH · A/D ROLL · Q/E YAW · SHIFT/CTRL THROTTLE
+        </div>
+    </div>
+
+    <div id="pauseScreen" class="screen hidden">
+        <div class="menu-content">
+            <h1>FLIGHT PAUSED</h1>
+            <button id="resumeButton" class="start-button">RESUME FLIGHT</button>
+            <button id="menuButton" class="secondary-button">RETURN TO HANGAR</button>
+        </div>
+    </div>
+
+    <div id="completionScreen" class="screen hidden">
+        <div class="menu-content">
+            <h1>FLIGHT COMPLETE</h1>
+            <p>You successfully completed the navigation course.</p>
+            <button id="restartButton" class="start-button">FLY AGAIN</button>
+            <button id="completionMenuButton" class="secondary-button">HANGAR</button>
+        </div>
+    </div>
+
+    <div id="notification"></div>
+    <script type="module" src="game.js"></script>
+</body>
+</html>
